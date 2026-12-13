@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lyrix — скачать</title>
+<meta name="description" content="Lyrix — музыкальное приложение для ПК: Spotify, YouTube Music и SoundCloud в одном окне. Моя волна, свои плейлисты, эквалайзер и плеер прямо в игре.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--p1:#1c1c20;--p2:#141417;--line:rgba(255,255,255,.07);--ink:#f2f2f4;--mute:#8d8d95;--chip:#26262b;--silver:linear-gradient(180deg,#f1f1f4,#b9b9c0);--rgb:linear-gradient(90deg,#2fd6a8,#3b8cff 45%,#ffcf3a 75%,#ff7a2f)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,.uf{font-family:Unbounded,Manrope,sans-serif;line-height:1.08;margin:0;font-weight:700;letter-spacing:-.01em}
+.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.panel{background:linear-gradient(180deg,var(--p1),var(--p2));border:1px solid var(--line);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:16px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;font-family:inherit}
+.btn.main{background:var(--silver);color:#141417;box-shadow:0 8px 24px -8px rgba(255,255,255,.25),inset 0 1px 0 #fff}
+.btn.main:hover{filter:brightness(1.06)}
+.btn.ghost{background:var(--chip);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{background:#2f2f35}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.tile{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+nav{position:sticky;top:0;z-index:10;background:rgba(13,13,15,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:20px;height:64px;padding-inline:max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px/1 Unbounded,sans-serif;text-decoration:none;letter-spacing:.02em}
+.logo i{width:28px;height:28px;border-radius:8px;background:#26262b;border:1px solid var(--line);display:grid;place-items:center}
+nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;color:var(--mute);font-size:15px;font-weight:600}
+nav ul a:hover{color:var(--ink)}
+nav .btn{min-height:40px;padding:0 18px;font-size:15px;border-radius:12px}
+@media(max-width:760px){nav ul{display:none}nav .btn{margin-left:auto}}
+</style>
+<nav>
+<div class="in">
+<a class="logo" href="#top"><i><svg width="14" height="14" viewBox="0 0 16 16" fill="#f2f2f4"><rect x="2" y="6" width="2.4" height="6" rx="1.2"/><rect x="6.8" y="2" width="2.4" height="12" rx="1.2"/><rect x="11.6" y="4.5" width="2.4" height="8" rx="1.2"/></svg></i>LYRIX</a>
+<ul>
+<li><a href="#features">Возможности</a></li>
+<li><a href="#overlay">Оверлей</a></li>
+<li><a href="#faq">Вопросы</a></li>
+</ul>
+<a class="btn main dl" href="#download">Скачать</a>
+</div>
+</nav>
+<style>
+.hero{background:radial-gradient(90% 70% at 75% 0%,#26262c 0%,var(--bg) 60%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,56px)}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:36ch;margin:20px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.meta{margin-top:16px;color:var(--mute);font-size:14px}
+.srcs{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.srcs span{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:12px;background:var(--chip);font-size:14px;font-weight:600}
+.srcs .tile{width:24px;height:24px;border-radius:7px}
+.try{display:inline-flex;align-items:center;gap:8px;margin-top:22px;color:var(--mute);font-size:14px}
+.try i{width:8px;height:8px;border-radius:50%;background:#2fd6a8;box-shadow:0 0 0 4px rgba(47,214,168,.18)}
+@media(max-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.win{background:#111113;border:1px solid var(--line);border-radius:14px;box-shadow:0 50px 90px -30px rgba(0,0,0,.85);overflow:hidden;font-size:12px;user-select:none;-webkit-user-select:none}
+.win button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.win button:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:8px}
+.tb{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;font:800 11px/1 Unbounded,sans-serif;letter-spacing:.04em}
+.tb>i{width:18px;height:18px;border-radius:5px;background:#26262b;display:grid;place-items:center}
+.me{margin-left:auto;display:flex;align-items:center;gap:8px;padding:3px 10px 3px 3px;border-radius:999px;background:#1d1d21;border:1px solid var(--line);font:600 11px/1 Manrope,sans-serif;letter-spacing:0}
+.av{width:24px;height:24px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#ffd9a8,#ff7a2f 45%,#8f7cff);display:grid;place-items:center;color:#141417;font:800 10px/1 Unbounded,sans-serif;box-shadow:0 0 0 2px #111113,0 0 0 3px rgba(255,255,255,.25)}
+.wc{display:flex;gap:14px;color:var(--mute);font:400 13px/1 Manrope;margin-left:10px}
+.app{display:grid;grid-template-columns:172px minmax(0,1fr);height:430px}
+.side{padding:4px 8px 10px;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.side small{color:var(--mute);font-size:10px;padding:10px 8px 4px}
+.side .nv{display:flex;align-items:center;gap:9px;padding:6px 7px;border-radius:10px;font-weight:600;white-space:nowrap;text-align:left;width:100%;transition:background .15s}
+.side .nv:hover{background:#1c1c20}
+.side .nv.on{background:#232327;box-shadow:inset 0 0 0 1px var(--line)}
+.side .tile{width:24px;height:24px;border-radius:7px}
+.side .nv em{margin-left:auto;font-style:normal;color:var(--mute);font-size:10px}
+.side .nv.on em{background:#d9d9de;color:#111;border-radius:6px;padding:1px 6px;font-weight:700}
+.side .pl{margin-top:auto;background:var(--silver);color:#141417;border-radius:10px;padding:9px;text-align:center;font-weight:700;width:100%}
+.mv{margin:0 8px 8px 0;border-radius:14px;background:linear-gradient(180deg,#1b1b1f,#151518);border:1px solid var(--line);overflow:hidden;position:relative}
+.view{position:absolute;inset:0;padding:14px;overflow:auto;opacity:0;visibility:hidden;transition:opacity .25s}
+.view.on{opacity:1;visibility:visible}
+.vh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.vh h4{margin:0;font:700 15px/1 Unbounded,sans-serif}
+.vh span{color:var(--mute)}
+.stage{position:relative;height:190px;border-radius:12px;overflow:hidden;background:radial-gradient(70% 90% at 50% 100%,#24242a,#151518)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.cen{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px}
+.cen .pp{width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 8px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.5);transition:transform .15s}
+.cen .pp:hover{transform:scale(1.06)}
+.cen b{font:700 16px/1 Unbounded,sans-serif;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.moods{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.moods button{padding:6px 12px;border-radius:10px;background:#232327;border:1px solid var(--line);font-weight:600;transition:background .15s}
+.moods button:hover{background:#2c2c31}
+.moods button.on{background:var(--silver);color:#141417}
+.trk{display:grid;grid-template-columns:30px minmax(0,1fr) auto 34px;gap:10px;align-items:center;padding:5px 6px;border-radius:9px;width:100%;text-align:left;transition:background .15s}
+.trk:hover{background:#202024}
+.trk.on{background:#25252a}
+.trk .cv{width:30px;height:30px;border-radius:7px;display:grid;place-items:center}
+.trk .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.trk .t em{display:block;font-style:normal;color:var(--mute);font-weight:500;font-size:10px}
+.src{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--mute);padding:2px 7px;border-radius:7px;background:#1d1d21;white-space:nowrap}
+.src i{width:6px;height:6px;border-radius:50%}
+.trk .d{color:var(--mute);text-align:right}
+.mini{display:flex;gap:2px;align-items:flex-end;height:12px}
+.mini i{width:2px;background:#fff;border-radius:1px;height:40%}
+.playing .mini i{animation:eq .9s ease-in-out infinite}
+.mini i:nth-child(2){animation-delay:-.3s}.mini i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{0%,100%{height:25%}50%{height:100%}}
+.vol{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;padding:12px 14px;border-radius:12px;border:1px solid var(--line)}
+.vol b{font:800 24px/1 Unbounded,sans-serif}
+.rail{height:22px;position:relative;cursor:pointer;touch-action:none}
+.rail::before{content:"";position:absolute;left:0;right:0;top:8px;height:6px;border-radius:3px;background:#2a2a2f}
+.rail .fill{position:absolute;left:0;top:8px;height:6px;border-radius:3px;background:var(--rgb);background-size:var(--bs,200%) 100%}
+.rail .kn{position:absolute;top:3px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.15)}
+.eqp{margin-top:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--line)}
+.eqp .vh button{padding:5px 10px;border-radius:8px;background:#232327;border:1px solid var(--line);font-weight:700;font-size:11px}
+.eqp svg{display:block;width:100%;height:46px}
+.bands{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;text-align:center;color:var(--mute);font-size:9px;margin-top:4px}
+.bands div{display:grid;gap:4px;justify-items:center}
+.bands b{color:var(--ink);font-size:9px}
+.sl{width:16px;height:78px;border-radius:8px;background:linear-gradient(180deg,#2c2c31,#1f1f23);border:1px solid var(--line);position:relative;cursor:ns-resize;touch-action:none}
+.sl i{position:absolute;left:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#e4e4ea,#9a9aa3);box-shadow:0 0 0 2px #fff;pointer-events:none}
+.pr{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.pr button{padding:5px 10px;border-radius:9px;background:#232327;border:1px solid var(--line);font-weight:600;font-size:11px}
+.pr button.on{background:var(--silver);color:#141417}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pc{text-align:left;padding:8px;border-radius:12px;background:#1d1d21;border:1px solid var(--line);transition:transform .15s}
+.pc:hover{transform:translateY(-2px)}
+.pc .cv{aspect-ratio:1;border-radius:9px;margin-bottom:8px}
+.pc b{display:block;font-size:12px}
+.pc span{color:var(--mute);font-size:10px}
+.fr{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:#1d1d21;border:1px solid var(--line);margin-bottom:8px}
+.fr .av{width:34px;height:34px;font-size:12px}
+.fr div{flex:1;min-width:0}
+.fr b{display:block}
+.fr span{color:var(--mute);font-size:11px;display:flex;gap:6px;align-items:center}
+.fr button{padding:6px 10px;border-radius:9px;background:#232327;border:1px solid var(--line);font-weight:700}
+.np{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:14px;padding:10px 14px}
+.np .s{display:flex;gap:10px;align-items:center;font-weight:700;white-space:nowrap;overflow:hidden}
+.np .s .cv{width:36px;height:36px;border-radius:8px;flex:none}
+.np .s div{overflow:hidden;text-overflow:ellipsis}
+.np .s em{display:flex;align-items:center;gap:5px;font-style:normal;color:var(--mute);font-weight:500;font-size:10px}
+.mid{display:grid;gap:6px}
+.ctl{display:flex;gap:16px;align-items:center;justify-content:center}
+.ctl button{color:#cfcfd5;display:grid;place-items:center;width:24px;height:24px}
+.ctl button:hover{color:#fff}
+.ctl button.act{color:#2fd6a8}
+.ctl .play{width:36px;height:36px;border-radius:50%;background:#fff;color:#111;box-shadow:0 0 0 4px #232327}
+.ctl .play:hover{color:#111;transform:scale(1.05)}
+.tm{display:grid;grid-template-columns:30px minmax(0,1fr) 30px;gap:8px;align-items:center;color:var(--mute);font-size:10px}
+.tm span:last-child{text-align:right}
+.pg{height:14px;position:relative;cursor:pointer}
+.pg::before{content:"";position:absolute;left:0;right:0;top:5px;height:4px;border-radius:2px;background:#2a2a2f}
+.pg i{position:absolute;left:0;top:5px;height:4px;border-radius:2px;background:#e4e4ea}
+.rt{display:flex;justify-content:flex-end;align-items:center;gap:8px;color:var(--mute)}
+.rt .rail{width:90px;height:16px}
+.rt .rail::before,.rt .rail .fill{top:6px;height:4px}
+.rt .rail .fill{background:#d9d9de}
+.rt .rail .kn{top:2px;width:12px;height:12px;margin-left:-6px}
+@media(max-width:640px){
+.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:500px}
+.side{flex-direction:row;overflow-x:auto;padding:0 8px 8px;gap:6px}
+.side small,.side .svc,.side .pl{display:none}
+.side .nv{width:auto;flex:none;background:#1c1c20}
+.mv{margin:0 8px 8px}
+.me span{display:none}.me{padding:3px}
+.np{grid-template-columns:minmax(0,1fr) auto}.rt,.tm{display:none}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bands{grid-template-columns:repeat(5,minmax(0,1fr))}.bands div:nth-child(n+6){display:none}
+}
+</style>
+<header class="band hero" id="top">
+<div class="wrap">
+<div>
+<h1>Вся твоя музыка в одном окне</h1>
+<p class="lead">Lyrix собирает Spotify, YouTube Music и SoundCloud в одно приложение для ПК. Твоя волна, свои плейлисты, эквалайзер и плеер прямо в игре.</p>
+<div class="cta">
+<a class="btn main dl" href="#download">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+Скачать для Windows
+</a>
+<a class="btn ghost" href="#features">Что умеет</a>
+</div>
+<div class="meta"><span class="ver">Версия 1.0.0</span> · Windows 10 и 11 · бесплатно</div>
+<div class="srcs"></div>
+<div class="try"><i></i>Окно Lyrix живое — потыкай</div>
+</div>
+<div>
+<div class="win" id="win" aria-label="Интерактивное демо Lyrix">
+<div class="tb">
+<i><svg width="10" height="10" viewBox="0 0 16 16" fill="#f2f2f4"><rect x="2" y="6" width="2.4" height="6" rx="1.2"/><rect x="6.8" y="2" width="2.4" height="12" rx="1.2"/><rect x="11.6" y="4.5" width="2.4" height="8" rx="1.2"/></svg></i>LYRIX
+<div class="me"><span class="av">Я</span><span>Я кабилджон</span></div>
+<div class="wc"><b>–</b><b>□</b><b>✕</b></div>
+</div>
+<div class="app">
+<div class="side" id="side"></div>
+<div class="mv">
+<div class="view on" data-v="wave">
+<div class="stage">
+<canvas id="wv"></canvas>
+<div class="cen"><button class="pp" id="bigpp" aria-label="Играть волну"></button><b>Моя волна</b></div>
+</div>
+<div class="moods" id="moods"></div>
+<div id="wlist"></div>
+</div>
+<div class="view" data-v="eq">
+<div class="vol"><b id="volv">95%</b><div class="rail" id="boost"><div class="fill"></div><div class="kn"></div></div></div>
+<div class="eqp">
+<div class="vh"><h4>Частоты</h4><button id="eqr">Сбросить</button></div>
+<svg viewBox="0 0 300 46" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path id="eqa" fill="url(#g)"/><path id="eql" fill="none" stroke="#fff" stroke-width="1.6"/></svg>
+<div class="bands" id="bands"></div>
+</div>
+<div class="pr" id="pres"></div>
+</div>
+<div class="view" data-v="lists">
+<div class="vh"><h4>Плейлисты Lyrix</h4><span>из всех сервисов</span></div>
+<div class="cards" id="cards"></div>
+</div>
+<div class="view" data-v="friends">
+<div class="vh"><h4>Друзья</h4><span>сейчас слушают</span></div>
+<div id="frs"></div>
+</div>
+</div>
+</div>
+<div class="np">
+<div class="s"><span class="cv" id="npc"></span><div><span id="npt"></span><em><span class="dot" id="npd"></span><span id="npa"></span></em></div></div>
+<div class="mid">
+<div class="ctl">
+<button id="shf" aria-label="Перемешать"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
+<button id="prv" aria-label="Назад"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+<button class="play" id="pp" aria-label="Играть"></button>
+<button id="nxt" aria-label="Вперёд"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+<button id="rep" aria-label="Повтор"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
+</div>
+<div class="tm"><span id="tc">0:00</span><div class="pg" id="pg"><i></i></div><span id="td">0:00</span></div>
+</div>
+<div class="rt"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg><div class="rail" id="vol"><div class="fill"></div><div class="kn"></div></div></div>
+</div>
+</div>
+<div class="note">Демо: треки и ники для примера, звук не играет</div>
+</div>
+</div>
+</header>
+<style>
+section h2{font-size:clamp(28px,3.6vw,44px)}
+.sub{color:var(--mute);max-width:56ch;margin:14px 0 0;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.f{padding:26px}
+.f .tile{width:44px;height:44px;border-radius:13px;margin-bottom:18px}
+.f h3{font-size:18px;margin-bottom:10px}
+.f p{margin:0;color:var(--mute)}
+.f.big{grid-column:span 2}
+.f.big .row{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.f.big .row span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:12px;background:#232327;border:1px solid var(--line);font-weight:600}
+.f.big .row .tile{width:26px;height:26px;margin:0;border-radius:8px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.f.big{grid-column:auto}}
+</style>
+<section class="band" id="features">
+<div class="wrap">
+<h2>Один плеер вместо трёх вкладок</h2>
+<p class="sub">Не нужно держать открытыми браузер, Spotify и SoundCloud одновременно. Подключил аккаунты, и всё играет из одного места.</p>
+<div class="grid"></div>
+</div>
+</section>
+<style>
+#overlay .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.game{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,#1e2430 0%,#2c2a33 55%,#3a2f2a 100%)}
+.game svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;left:4%;bottom:6%;color:#fff;font:800 clamp(14px,2vw,20px)/1.1 Unbounded,sans-serif;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.hud em{display:block;font:500 12px Manrope;opacity:.8;margin-top:4px}
+.ov{position:absolute;top:7%;right:5%;width:min(60%,270px);background:rgba(22,22,26,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px;font-size:12px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.ov .h{display:flex;justify-content:space-between;color:var(--mute);margin-bottom:10px;font:700 10px/1 Unbounded,sans-serif;letter-spacing:.04em}
+.ov .r{display:flex;gap:10px;align-items:center;font-weight:700}
+.ov .r i{width:40px;height:40px;border-radius:9px;background:linear-gradient(135deg,#3a3a40,#1d1d21);flex:none}
+.ov .r em{display:flex;align-items:center;gap:5px;font-style:normal;color:var(--mute);font-weight:500}
+.ov .c{display:flex;justify-content:center;gap:16px;align-items:center;margin-top:10px}
+.ov .c .play{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center}
+kbd{display:inline-block;font:700 15px/1 Unbounded,sans-serif;padding:10px 14px;border-radius:12px;background:linear-gradient(180deg,#2a2a30,#1c1c20);border:1px solid var(--line);box-shadow:0 3px 0 #0a0a0b}
+.keys{display:flex;align-items:center;gap:10px;margin:26px 0 8px;color:var(--mute);flex-wrap:wrap}
+ul.pts{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+ul.pts li{display:flex;gap:12px;color:var(--mute)}
+ul.pts li::before{content:"";width:8px;height:8px;border-radius:50%;background:#d9d9de;margin-top:9px;flex:none}
+@media(max-width:900px){#overlay .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="overlay">
+<div class="wrap">
+<div class="game" aria-label="Оверлей Lyrix поверх игры">
+<svg class="scene" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
+<circle cx="300" cy="150" r="46" fill="#ffb27a" opacity=".22"/>
+<path d="M0 170 L60 120 L110 150 L170 95 L230 140 L290 105 L350 135 L400 110 V250 H0Z" fill="#26242c"/>
+<path d="M0 200 L80 160 L150 190 L230 150 L310 185 L400 160 V250 H0Z" fill="#1a191e"/>
+<path d="M0 230 Q200 205 400 228 V250 H0Z" fill="#111013"/>
+<g fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"><circle cx="200" cy="125" r="7"/><path d="M200 112v6M200 132v6M187 125h6M207 125h6"/></g>
+</svg>
+<div class="ov">
+<div class="h"><span>LYRIX</span><span>Alt+B</span></div>
+<div class="r"><i></i><div>Tonight<em><span class="dot"></span>TAKETAKE</em></div></div>
+<div class="c">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="#d9d9de"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
+<div class="play"><svg width="10" height="10" viewBox="0 0 24 24" fill="#111"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></div>
+<svg width="12" height="12" viewBox="0 0 24 24" fill="#d9d9de"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>
+</div>
+</div>
+<div class="hud">100 | 30<em>Здоровье · Патроны</em></div>
+</div>
+<div>
+<h2>Переключай треки, не выходя из игры</h2>
+<p class="sub">Нажми горячую клавишу, и поверх игры появится мини-плеер. Нажмёшь ещё раз — он исчезнет.</p>
+<div class="keys"><kbd>Alt</kbd>+<kbd>B</kbd><span>по умолчанию, можно поменять</span></div>
+<ul class="pts">
+<li>Пауза, следующий трек и громкость прямо поверх игры</li>
+<li>Работает в фоне из трея и не мешает игре</li>
+<li>Клавишу можно назначить любую в настройках</li>
+</ul>
+</div>
+</div>
+</section>
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px;counter-reset:s}
+.st{padding:24px}
+.st::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--silver);color:#141417;font:800 16px/1 Unbounded,sans-serif;margin-bottom:16px}
+.st h3{font-size:17px;margin-bottom:8px}
+.st p{margin:0;color:var(--mute)}
+.dlbox{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:clamp(24px,4vw,44px);position:relative;overflow:hidden}
+.dlbox::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--rgb)}
+.dlbox h3{font-size:clamp(24px,3vw,34px)}
+.dlbox p{margin:8px 0 0;color:var(--mute)}
+.dlbox .btn{min-height:58px;padding:0 30px;font-size:17px}
+.alt{margin-top:18px;color:var(--mute);font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.dlbox{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="download">
+<div class="wrap">
+<h2>Установка за минуту</h2>
+<div class="steps">
+<div class="st panel"><h3>Скачай установщик</h3><p>Один файл, без лишних программ в комплекте.</p></div>
+<div class="st panel"><h3>Подключи сервисы</h3><p>Войди в Spotify, YouTube Music или SoundCloud — какие нужны.</p></div>
+<div class="st panel"><h3>Собери свой плейлист</h3><p>Кнопка «Добавить в плейлист» есть у каждого трека, из любого источника.</p></div>
+</div>
+<div class="dlbox panel">
+<div><h3>Lyrix для Windows</h3><p><span class="ver">Версия 1.0.0</span> · Windows 10 и 11 (64-бит)</p></div>
+<a class="btn main dl" href="#download">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+Скачать
+</a>
+</div>
+<div class="alt">На iPhone? Открой <a href="https://xarlikvin11-hash.github.io">веб-версию Lyrix</a> в Safari.</div>
+</div>
+</section>
+<style>
+.qa{margin-top:32px;display:grid;gap:10px;max-width:820px}
+details{padding:0 20px;border-radius:16px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:62px;font-weight:700;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--mute);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 18px;color:var(--mute)}
+</style>
+<section class="band" id="faq">
+<div class="wrap">
+<h2>Вопросы</h2>
+<div class="qa"></div>
+</div>
+</section>
+<style>
+footer{padding:32px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.note{color:var(--mute);font-size:13px;margin-top:10px;text-align:right}
+.dot{width:6px;height:6px;border-radius:50%;background:#ff2e4d;display:inline-block;flex:none}
+</style>
+<footer>
+<a class="logo" href="#top"><i><svg width="14" height="14" viewBox="0 0 16 16" fill="#f2f2f4"><rect x="2" y="6" width="2.4" height="6" rx="1.2"/><rect x="6.8" y="2" width="2.4" height="12" rx="1.2"/><rect x="11.6" y="4.5" width="2.4" height="8" rx="1.2"/></svg></i>LYRIX</a>
+<span>Lyrix не связан со Spotify, YouTube и SoundCloud. Названия сервисов принадлежат их владельцам.</span>
+</footer>
+<script>
+{
+// === НАСТРОЙКИ: впиши сюда ссылку на установщик и версию ===
+const DOWNLOAD_URL = "";   // например: https://github.com/LYRIXXXXXX/lyrix/releases/latest/download/Lyrix-Setup.exe
+const VERSION = "1.0.0";
+const $ = s => document.querySelector(s);
+if (DOWNLOAD_URL) document.querySelectorAll('a.dl').forEach(a => a.href = DOWNLOAD_URL);
+document.querySelectorAll('.ver').forEach(s => s.textContent = 'Версия ' + VERSION);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T = (c, d, s = 14) => `<span class="tile" style="background:${c}33"><svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`;
+const I = {
+wave:'<path d="M2 12c2.5-5 5-5 7.5 0s5 5 7.5 0 3.5-4 5-2"/>',
+eq:'<path d="M6 4v16M12 4v16M18 4v16"/><circle cx="6" cy="14" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="18" cy="16" r="2"/>',
+list:'<path d="M4 6h12M4 12h12M4 18h7M18 15v6M15 18h6"/>',
+friends:'<circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.8 6 5"/>',
+sp:'<circle cx="12" cy="12" r="9"/><path d="M8 10c3-1 6-.6 8 .8M8.5 13.5c2.4-.7 4.8-.4 6.5.6"/>',
+sc:'<path d="M3 16v-3M6 16v-5M9 16V9M12 16V8c4 0 5 2 5 3a3 3 0 0 1 0 5z"/>',
+yt:'<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/>',
+tray:'<path d="M4 17h16M3 21h18"/><rect x="15" y="12" width="4" height="3" rx="1"/>',
+game:'<rect x="2" y="4" width="20" height="14" rx="2"/><rect x="13" y="7" width="6" height="4" rx="1"/><path d="M8 22h8"/>'
+};
+const S = {sp:['Spotify','#1ed760',I.sp], yt:['YouTube Music','#ff2e4d',I.yt], sc:['SoundCloud','#ff6a1f',I.sc]};
+const SRC = Object.values(S);
+const PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>';
+const PAUSE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+const cover = h => `background:linear-gradient(135deg,hsl(${h} 70% 62%),hsl(${(h+50)%360} 55% 28%))`;
+$('.srcs').innerHTML = SRC.map(s => `<span>${T(s[1],s[2],13)}${s[0]}</span>`).join('');
+// ---------- данные демо ----------
+const MOODS = {
+'Всё подряд':[0,1,2,3,4,5,6,7],
+'Энергия':[2,5,7,0],
+'Спокойно':[1,4,6],
+'Для катки':[5,2,7,3],
+'Ночь':[6,1,4,0]
+};
+const TR = [
+['Tonight','TAKETAKE','yt',206,12],
+['Midnight Window','Lumen Field','sp',222,220],
+['Run It Up','Kairo Sun','sc',174,28],
+['lambo?','okko','yt',158,300],
+['Северный ветер','Пласт','sp',236,190],
+['Overdrive','Nova Reign','sp',201,350],
+['Low Tide','Marla Vey','sc',284,250],
+['Сигнал','Ветра нет','sc',189,45]
+];
+let mood = 'Всё подряд', queue = MOODS[mood], qi = 0, playing = false, pos = 19, vol = .27, boost = .95, shuffle = false, repeat = false;
+const cur = () => TR[queue[qi]];
+const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+// ---------- меню ----------
+const NAV = [['wave','Моя волна','#8f7cff',I.wave,''],['eq','Эквалайзер','#4aa3ff',I.eq,'95%'],['lists','Плейлисты Lyrix','#ff5fa8',I.list,'4'],['friends','Друзья','#e8b04a',I.friends,'3']];
+$('#side').innerHTML = NAV.map(n => `<button class="nv${n[0]==='wave'?' on':''}" data-go="${n[0]}">${T(n[2],n[3],12)}${n[1]}${n[4]?`<em${n[0]==='eq'?' id="eqb"':''}>${n[4]}</em>`:''}</button>`).join('')
++ '<small>Сервисы</small>' + SRC.map(s => `<div class="nv svc">${T(s[1],s[2],12)}${s[0]}</div>`).join('')
++ '<button class="pl" data-go="lists">+ Плейлист</button>';
+const go = v => {
+document.querySelectorAll('.view').forEach(e => e.classList.toggle('on', e.dataset.v === v));
+document.querySelectorAll('.nv[data-go]').forEach(e => e.classList.toggle('on', e.dataset.go === v));
+};
+$('#side').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+// ---------- волна ----------
+$('#moods').innerHTML = Object.keys(MOODS).map(m => `<button class="${m===mood?'on':''}" data-m="${m}">${m}</button>`).join('');
+$('#moods').addEventListener('click', e => {
+const b = e.target.closest('[data-m]'); if (!b) return;
+mood = b.dataset.m; queue = MOODS[mood]; qi = 0; pos = 0; playing = true;
+document.querySelectorAll('#moods button').forEach(x => x.classList.toggle('on', x === b));
+render();
+});
+const renderList = () => {
+$('#wlist').innerHTML = queue.map((k,i) => { const t = TR[k], s = S[t[2]]; return `
+<button class="trk${i===qi?' on':''}" data-i="${i}">
+<span class="cv" style="${cover(t[4])}">${i===qi?'<span class="mini"><i></i><i></i><i></i></span>':''}</span>
+<span class="t">${t[0]}<em>${t[1]}</em></span>
+<span class="src"><i style="background:${s[1]}"></i>${s[0]}</span>
+<span class="d">${fmt(t[3])}</span>
+</button>`; }).join('');
+};
+$('#wlist').addEventListener('click', e => {
+const b = e.target.closest('[data-i]'); if (!b) return;
+const i = +b.dataset.i;
+if (i === qi) playing = !playing; else { qi = i; pos = 0; playing = true; }
+render();
+});
+// ---------- плеер ----------
+const render = () => {
+const t = cur(), s = S[t[2]];
+$('#npc').style.cssText = cover(t[4]);
+$('#npt').textContent = t[0]; $('#npa').textContent = t[1];
+$('#npd').style.background = s[1];
+$('#pp').innerHTML = playing ? PAUSE : PLAY;
+$('#bigpp').innerHTML = (playing ? PAUSE : PLAY).replace('currentColor','#111');
+$('#win').classList.toggle('playing', playing);
+renderList(); tick();
+};
+const tick = () => {
+const d = cur()[3];
+$('#tc').textContent = fmt(pos); $('#td').textContent = fmt(d);
+$('#pg i').style.width = (pos / d * 100) + '%';
+};
+const step = dir => {
+if (shuffle && dir > 0) { let n; do n = Math.floor(Math.random()*queue.length); while (queue.length > 1 && n === qi); qi = n; }
+else qi = (qi + dir + queue.length) % queue.length;
+pos = 0; render();
+};
+$('#pp').onclick = $('#bigpp').onclick = () => { playing = !playing; render(); };
+$('#nxt').onclick = () => step(1);
+$('#prv').onclick = () => pos > 3 ? (pos = 0, tick()) : step(-1);
+$('#shf').onclick = e => { shuffle = !shuffle; e.currentTarget.classList.toggle('act', shuffle); };
+$('#rep').onclick = e => { repeat = !repeat; e.currentTarget.classList.toggle('act', repeat); };
+$('#pg').addEventListener('pointerdown', e => { const r = e.currentTarget.getBoundingClientRect(); pos = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * cur()[3]; tick(); });
+setInterval(() => {
+if (!playing) return;
+pos += .25;
+if (pos >= cur()[3]) { if (repeat) pos = 0; else step(1); }
+tick();
+}, 250);
+// ---------- ползунки ----------
+const slider = (el, get, set) => {
+const draw = () => { const v = get(); el.querySelector('.fill').style.width = v*100 + '%'; el.querySelector('.kn').style.left = v*100 + '%'; };
+const at = e => { const r = el.getBoundingClientRect(); set(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width))); draw(); };
+el.addEventListener('pointerdown', e => { el.setPointerCapture(e.pointerId); at(e); });
+el.addEventListener('pointermove', e => { if (el.hasPointerCapture(e.pointerId)) at(e); });
+draw();
+};
+slider($('#vol'), () => vol, v => vol = v);
+const showBoost = () => { const p = Math.round(boost*100); $('#volv').textContent = p + '%'; $('#eqb').textContent = p + '%'; };
+slider($('#boost'), () => boost/2, v => { boost = v*2; showBoost(); });
+// ---------- эквалайзер ----------
+const HZ = ['32','64','125','250','500','1K','2K','4K','8K','16K'];
+const PRE = {'Обычный':[0,0,0,0,0,0,0,0,0,0],'Бас буст':[7,6,4,2,0,0,0,0,0,0],'Супер бас':[10,9,6,3,0,-1,-1,0,0,0],'Рок':[5,4,2,-1,-2,-1,2,4,5,5],'Поп':[-1,1,3,4,3,1,-1,-1,0,0],'Хип-хоп':[6,5,2,3,-1,-1,1,0,2,3],'Электроника':[5,4,1,0,-2,2,1,2,5,6],'Вокал':[-2,-2,-1,2,5,5,4,2,0,-1],'Ночной':[3,2,1,0,-1,-2,-3,-4,-5,-6]};
+let G = PRE['Супер бас'].slice(), preset = 'Супер бас';
+$('#bands').innerHTML = HZ.map((h,i) => `<div><b></b><span class="sl" data-b="${i}"><i></i></span>${h}</div>`).join('');
+$('#pres').innerHTML = Object.keys(PRE).map(p => `<button data-p="${p}">${p}</button>`).join('');
+const drawEq = () => {
+document.querySelectorAll('#bands > div').forEach((d,i) => {
+d.querySelector('b').textContent = G[i] > 0 ? '+' + G[i] : G[i];
+d.querySelector('i').style.top = (50 - G[i]*4) + '%';
+});
+const pts = G.map((g,i) => [i/9*300, 23 - g*1.9]);
+let p = `M0 ${pts[0][1]}`;
+for (let i = 1; i < pts.length; i++) { const [x0,y0] = pts[i-1], [x1,y1] = pts[i], mx = (x0+x1)/2; p += ` C${mx} ${y0} ${mx} ${y1} ${x1} ${y1}`; }
+$('#eql').setAttribute('d', p); $('#eqa').setAttribute('d', p + ' V46 H0Z');
+document.querySelectorAll('#pres button').forEach(b => b.classList.toggle('on', b.dataset.p === preset));
+};
+$('#bands').addEventListener('pointerdown', e => {
+const sl = e.target.closest('.sl'); if (!sl) return;
+sl.setPointerCapture(e.pointerId);
+const i = +sl.dataset.b;
+const at = ev => { const r = sl.getBoundingClientRect(); G[i] = Math.round(Math.max(-12, Math.min(12, (0.5 - (ev.clientY - r.top) / r.height) * 25))); preset = ''; drawEq(); };
+at(e);
+const mv = ev => at(ev), up = () => { sl.removeEventListener('pointermove', mv); sl.removeEventListener('pointerup', up); };
+sl.addEventListener('pointermove', mv); sl.addEventListener('pointerup', up);
+});
+$('#pres').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; preset = b.dataset.p; G = PRE[preset].slice(); drawEq(); });
+$('#eqr').onclick = () => { preset = 'Обычный'; G = PRE[preset].slice(); boost = 1; showBoost(); $('#boost .fill').style.width = '50%'; $('#boost .kn').style.left = '50%'; drawEq(); };
+drawEq(); showBoost();
+// ---------- плейлисты и друзья ----------
+const PL = [['Для катки',[5,2,7],15],['Ночной микс',[6,1,4],230],['Общий с друзьями',[0,3,2,5],300],['Утро',[4,1],40]];
+$('#cards').innerHTML = PL.map((p,i) => `<button class="pc" data-pl="${i}"><span class="cv" style="display:block;${cover(p[2])}"></span><b>${p[0]}</b><span>${p[1].length} трека · ${[...new Set(p[1].map(k => S[TR[k][2]][0].split(' ')[0]))].join(', ')}</span></button>`).join('');
+$('#cards').addEventListener('click', e => { const b = e.target.closest('[data-pl]'); if (!b) return; queue = PL[+b.dataset.pl][1]; qi = 0; pos = 0; playing = true; mood = ''; document.querySelectorAll('#moods button').forEach(x => x.classList.remove('on')); go('wave'); render(); });
+const FR = [['М','Миша',1,180],['А','Аня',4,40],['Д','Дима',5,260]];
+$('#frs').innerHTML = FR.map(f => `<div class="fr"><span class="av" style="background:radial-gradient(circle at 35% 30%,hsl(${f[3]} 80% 80%),hsl(${f[3]} 60% 45%))">${f[0]}</span><div><b>${f[1]}</b><span><span class="dot" style="background:${S[TR[f[2]][2]][1]}"></span>${TR[f[2]][0]} — ${TR[f[2]][1]}</span></div><button data-f="${f[2]}">Слушать</button></div>`).join('');
+$('#frs').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; const k = +b.dataset.f; queue = MOODS['Всё подряд']; qi = queue.indexOf(k); pos = 0; playing = true; render(); });
+// ---------- анимированная волна ----------
+const cv = $('#wv'), ctx = cv.getContext('2d');
+let amp = .35, ph = 0;
+const size = () => { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width*d; cv.height = r.height*d; ctx.setTransform(d,0,0,d,0,0); };
+const ro = new ResizeObserver(size); ro.observe(cv);
+const COLS = ['#2fd6a8','#3b8cff','#ffcf3a','#ff7a2f'];
+const frame = () => {
+const w = cv.clientWidth, h = cv.clientHeight;
+amp += ((playing ? 1 : .35) - amp) * .05;
+ph += reduce ? 0 : (playing ? .035 : .012);
+ctx.clearRect(0,0,w,h);
+for (let L = 0; L < 7; L++) {
+ctx.beginPath();
+const k = L / 6;
+for (let x = 0; x <= w; x += 4) {
+const n = x / w;
+const env = Math.sin(n * Math.PI) ** 1.5;
+const y = h*.55 + env * amp * h * .28 * (Math.sin(n*6 + ph*(1+k) + L) * .6 + Math.sin(n*13 - ph*1.7 + L*2) * .4);
+x ? ctx.lineTo(x,y) : ctx.moveTo(x,y);
+}
+if (L < 4) { ctx.strokeStyle = COLS[L]; ctx.globalAlpha = .55; ctx.lineWidth = 2; }
+else { ctx.strokeStyle = '#fff'; ctx.globalAlpha = .18; ctx.lineWidth = 1.2; }
+ctx.stroke();
+}
+ctx.globalAlpha = 1;
+if (!reduce) requestAnimationFrame(frame);
+};
+requestAnimationFrame(frame);
+if (reduce) setInterval(frame, 500);
+render();
+// ---------- блоки сайта ----------
+const feats = [
+['big','#8f7cff',I.wave,'Моя волна','Бесконечный поток из всех трёх сервисов сразу. Выбери настроение, и Lyrix сам подберёт, что играть дальше.'],
+['','#ff5fa8',I.list,'Плейлисты Lyrix','Трек из YouTube, следом из SoundCloud, потом из Spotify — всё в одном плейлисте.'],
+['','#4aa3ff',I.eq,'Эквалайзер на 10 полос','Усиление громкости до 200% и пресеты: бас буст, супер бас, рок, вокал, ночной и другие.'],
+['','#3b8cff',I.game,'Оверлей в игре','Мини-плеер поверх любой игры по горячей клавише Alt+B.'],
+['','#e8b04a',I.friends,'Друзья','Смотри, что слушают друзья, и собирайте общие плейлисты.'],
+['','#8d8d95',I.tray,'Тихо живёт в трее','Закрыл окно, а музыка играет дальше. Приложение ждёт в трее.']
+];
+$('.grid').innerHTML = feats.map(f => `
+<div class="f panel ${f[0]}">${T(f[1],f[2],22)}<h3>${f[3]}</h3><p>${f[4]}</p>
+${f[0]==='big' ? '<div class="row">' + SRC.map(s => `<span>${T(s[1],s[2],13)}${s[0]}</span>`).join('') + '</div>' : ''}</div>`).join('');
+const faq = [
+['Lyrix бесплатный?','Да, скачать и пользоваться можно бесплатно. Для некоторых сервисов (например, Spotify) полное прослушивание зависит от твоей подписки в самом сервисе.'],
+['Нужен ли аккаунт в каждом сервисе?','Нет. Подключай только те сервисы, которыми пользуешься. Можно начать хоть с одного.'],
+['Как открыть плеер в игре?','Нажми Alt+B во время игры. Клавишу можно поменять в настройках Lyrix.'],
+['Есть ли версия для iPhone?','Да, есть веб-версия: открой её в Safari по ссылке в разделе скачивания.'],
+['Windows ругается на установщик. Что делать?','Это обычное предупреждение SmartScreen для новых программ. Нажми «Подробнее» → «Выполнить в любом случае».']
+];
+$('.qa').innerHTML = faq.map(q => `<details class="panel"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+}
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 // Меню приложений: кнопка с тремя полосками слева в шапке + выезжающая панель
 {
 const APPS = [
-{ id: 'lyrix', href: 'index.html', name: 'Lyrix', desc: 'Музыка из Spotify, YouTube Music и SoundCloud в одном окне',
+{ id: 'lyrqon', href: 'index.html', img: 'lyrqon-icon.svg', name: 'Lyrqon', desc: 'Музыка из Spotify, YouTube Music и SoundCloud в одном окне',
 bg: 'linear-gradient(180deg,#f1f1f4,#a9a9b2)', fg: '#141417',
 icon: '<rect x="2" y="6" width="2.4" height="6" rx="1.2"/><rect x="6.8" y="2" width="2.4" height="12" rx="1.2"/><rect x="11.6" y="4.5" width="2.4" height="8" rx="1.2"/>' },
 { id: 'otkat', href: 'otkat.html', name: 'Откат', desc: 'Запись игровых моментов: мгновенный повтор по Alt+F10',
@@ -43,7 +43,7 @@ root.innerHTML = `
 <div class="am-head"><b>Приложения</b><button class="am-x" data-close aria-label="Закрыть">×</button></div>
 ${APPS.map(a => `
 <a class="am-app${a.id === here ? ' on' : ''}" href="${a.href}">
-<span class="am-ic" style="background:${a.bg}"><svg width="22" height="22" viewBox="0 0 16 16" fill="${a.fg}">${a.icon}</svg></span>
+${a.img ? `<span class="am-ic" style="background:#050506"><img src="${a.img}" alt="" width="48" height="48" style="display:block;border-radius:14px"></span>` : `<span class="am-ic" style="background:${a.bg}"><svg width="22" height="22" viewBox="0 0 16 16" fill="${a.fg}">${a.icon}</svg></span>`}
 <div><strong>${a.name}${a.id === here ? '<em>Ты здесь</em>' : ''}</strong><span>${a.desc}</span></div>
 </a>`).join('')}
 <div class="am-foot">Все приложения бесплатные, для Windows 10 и 11</div>

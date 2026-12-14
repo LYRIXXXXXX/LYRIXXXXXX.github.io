@@ -4,10 +4,10 @@ const APPS = [
 { id: 'lyrqon', href: 'index.html', img: 'lyrqon-mark.svg', name: 'Lyrqon', desc: 'Музыка из Spotify, YouTube Music и SoundCloud в одном окне',
 bg: 'linear-gradient(180deg,#f1f1f4,#a9a9b2)', fg: '#141417',
 icon: '<rect x="2" y="6" width="2.4" height="6" rx="1.2"/><rect x="6.8" y="2" width="2.4" height="12" rx="1.2"/><rect x="11.6" y="4.5" width="2.4" height="8" rx="1.2"/>' },
-{ id: 'otkat', href: 'otkat.html', name: 'Откат', desc: 'Запись игровых моментов: мгновенный повтор по Alt+F10',
+{ id: 'otkat', href: 'otkat.html', img: 'lyxx-mark.svg', name: 'Lyxx', desc: 'Запись игровых моментов: мгновенный повтор по Alt+F10',
 bg: 'linear-gradient(135deg,#6d8bff,#8b5cff)', fg: '#fff',
 icon: '<circle cx="8" cy="8" r="4.2"/>' },
-{ id: 'voicemod', href: 'voicemod.html', name: 'Voice Mod', desc: 'Меняй голос в играх и Discord: эффекты, звуки, эквалайзер',
+{ id: 'voicemod', href: 'voicemod.html', img: 'ly-wave-icon.svg', name: 'Ly-Wave', desc: 'Меняй голос в играх и Discord: эффекты, звуки, эквалайзер',
 bg: 'linear-gradient(135deg,#a855f7,#ec4899)', fg: '#fff',
 icon: '<rect x="1.5" y="6" width="2" height="4" rx="1"/><rect x="5" y="3.5" width="2" height="9" rx="1"/><rect x="8.5" y="1.5" width="2" height="13" rx="1"/><rect x="12" y="5" width="2" height="6" rx="1"/>' }
 ];

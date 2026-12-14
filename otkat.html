@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Откат — скачать</title>
+<meta name="description" content="Откат — программа для записи игровых моментов на ПК. Мгновенный повтор последних минут по Alt+F10, запись, мини-панель в игре, 60 FPS и H264.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#09090f;--p1:#15151f;--p2:#0f0f17;--line:rgba(255,255,255,.07);--ink:#eef0f6;--mute:#8a8ca0;--blue:#6d8bff;--vio:#8b5cff;--red:#ff3b5c;--green:#31d17c;--grad:linear-gradient(135deg,#6d8bff,#8b5cff)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.08;margin:0;font-weight:700;letter-spacing:-.01em}
+.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.panel{background:linear-gradient(180deg,var(--p1),var(--p2));border:1px solid var(--line);border-radius:20px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;font-family:inherit}
+.btn.main{background:var(--grad);color:#fff;box-shadow:0 10px 30px -10px rgba(109,139,255,.7),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn.main:hover{filter:brightness(1.1)}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+kbd{display:inline-block;font:600 12px/1 "JetBrains Mono",ui-monospace,monospace;padding:5px 8px;border-radius:7px;background:#1c1c28;border:1px solid rgba(255,255,255,.1);color:var(--ink)}
+.sub{color:var(--mute);max-width:56ch;margin:14px 0 0;font-size:17px}
+section h2{font-size:clamp(28px,3.6vw,44px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+nav{position:sticky;top:0;z-index:10;background:rgba(9,9,15,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:16px;height:64px;padding-inline:max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:800 17px/1 Unbounded,sans-serif;text-decoration:none;letter-spacing:.12em}
+.logo i{width:28px;height:28px;border-radius:9px;background:var(--grad);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.logo i::after{content:"";width:10px;height:10px;border-radius:50%;background:#fff}
+nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;color:var(--mute);font-size:15px;font-weight:600}
+nav ul a:hover{color:var(--ink)}
+nav .btn{min-height:40px;padding:0 18px;font-size:15px;border-radius:12px}
+@media(max-width:760px){nav ul{display:none}nav .btn{margin-left:auto}}
+</style>
+<nav>
+<div class="in">
+<a class="logo" href="#top"><i></i>ОТКАТ</a>
+<ul>
+<li><a href="#features">Возможности</a></li>
+<li><a href="#mini">Мини-панель</a></li>
+<li><a href="#faq">Вопросы</a></li>
+</ul>
+<a class="btn main dl" href="#download">Скачать</a>
+</div>
+</nav>
+<style>
+.hero{background:radial-gradient(60% 60% at 0% 100%,rgba(139,92,255,.22),transparent 70%),radial-gradient(50% 50% at 90% 0%,rgba(109,139,255,.14),transparent 70%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,56px)}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:36ch;margin:20px 0 28px}
+.lead kbd{font-size:14px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.meta{margin-top:16px;color:var(--mute);font-size:14px}
+.try{display:inline-flex;align-items:center;gap:8px;margin-top:22px;color:var(--mute);font-size:14px}
+.try i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(49,209,124,.18)}
+@media(max-width:1000px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.ow{background:#0d0d15;border:1px solid var(--line);border-radius:14px;box-shadow:0 50px 90px -30px rgba(0,0,0,.9);overflow:hidden;font-size:12px;user-select:none;-webkit-user-select:none;position:relative}
+.ow :where(button){font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:left}
+.otb{display:flex;align-items:center;gap:10px;height:40px;padding:0 14px;border-bottom:1px solid var(--line)}
+.otb .lg{display:flex;align-items:center;gap:8px;font:800 11px/1 Unbounded,sans-serif;letter-spacing:.14em}
+.otb .lg i{width:18px;height:18px;border-radius:6px;background:var(--grad);display:grid;place-items:center}
+.otb .lg i::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+.otb .v{font-size:10px;color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.pill{display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#151520;border:1px solid var(--line);color:var(--mute);margin-left:8px;white-space:nowrap}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.rec .pill{color:#ffb3c0;border-color:rgba(255,59,92,.4)}
+.rec .pill i{background:var(--red);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.otb .wc{margin-left:auto;display:flex;gap:16px;color:var(--mute);font-size:13px}
+.obody{display:grid;grid-template-columns:150px minmax(0,1fr);height:470px}
+.oside{border-right:1px solid var(--line);padding:10px 8px;display:flex;flex-direction:column;gap:3px}
+.oside .nv{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:10px;font-weight:700;color:var(--mute);width:100%;position:relative}
+.oside .nv:hover{color:var(--ink);background:rgba(255,255,255,.03)}
+.oside .nv.on{color:var(--ink);background:linear-gradient(90deg,rgba(109,139,255,.18),rgba(109,139,255,.04));box-shadow:inset 0 0 0 1px rgba(109,139,255,.25)}
+.oside .nv.on::before{content:"";position:absolute;left:-8px;top:8px;bottom:8px;width:3px;border-radius:2px;background:var(--blue)}
+.oside .nv em{margin-left:auto;font-style:normal;font-size:10px;background:#1c1c28;border-radius:6px;padding:1px 6px;color:var(--mute)}
+.oside svg{flex:none}
+.hk{margin-top:auto;border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;color:var(--mute);font-size:11px}
+.hk div{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.hk kbd{font-size:10px;padding:3px 5px}
+.omain{position:relative;overflow:hidden}
+.ov{position:absolute;inset:0;padding:14px;overflow:auto;opacity:0;visibility:hidden;transition:opacity .25s}
+.ov.on{opacity:1;visibility:visible}
+.ov h4{margin:0 0 4px;font:700 16px/1.1 Unbounded,sans-serif}
+.ov .hi{color:var(--mute);margin:0 0 12px}
+.home{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:10px}
+.prev{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:linear-gradient(180deg,#1b2235,#2a2236 60%,#3a2a2a);border:1px solid var(--line)}
+.prev svg{position:absolute;inset:0;width:100%;height:100%}
+.live{position:absolute;left:8px;top:8px;display:flex;align-items:center;gap:5px;padding:3px 8px;border-radius:7px;background:rgba(0,0,0,.55);font-weight:800;font-size:10px}
+.live i{width:6px;height:6px;border-radius:50%;background:var(--red);animation:blink 1.4s infinite}
+.buf{position:absolute;right:8px;top:8px;padding:3px 8px;border-radius:7px;background:rgba(0,0,0,.55);font-weight:700;font-size:10px;border:1px solid rgba(49,209,124,.5);color:#bff3d6}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash.go{animation:fl .5s ease-out}
+@keyframes fl{0%{opacity:.7}100%{opacity:0}}
+.rc{display:grid;gap:8px;align-content:start}
+.card{border-radius:12px;padding:10px;border:1px solid var(--line);background:linear-gradient(180deg,#161622,#11111a);width:100%}
+.save{display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,rgba(109,139,255,.25),rgba(139,92,255,.12));border-color:rgba(109,139,255,.35);transition:transform .15s}
+.save:hover{transform:translateY(-1px)}
+.save:active{transform:scale(.98)}
+.save .ic{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;flex:none}
+.save b{display:block;font:700 11px/1.25 Unbounded,sans-serif}
+.save span span{color:var(--mute);font-size:10px}
+.len .row{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.len .row span{font:600 13px "JetBrains Mono",monospace;color:var(--blue)}
+.track{height:18px;position:relative;cursor:pointer;touch-action:none;margin-top:4px}
+.track::before{content:"";position:absolute;left:0;right:0;top:7px;height:4px;border-radius:2px;background:#232331}
+.track .fill{position:absolute;left:0;top:7px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--green),#5fe0a0)}
+.track .kn{position:absolute;top:2px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff}
+.len small{color:var(--mute);font-size:10px}
+.recb{display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,rgba(255,59,92,.18),rgba(255,59,92,.05));border-color:rgba(255,59,92,.3)}
+.recb .dotb{width:30px;height:30px;border-radius:50%;background:rgba(255,59,92,.15);display:grid;place-items:center;flex:none}
+.recb .dotb i{width:12px;height:12px;border-radius:50%;background:var(--red);transition:border-radius .2s}
+.rec .recb .dotb i{border-radius:3px}
+.recb b{display:block;font-weight:800}
+.recb span span{color:var(--mute);font-size:10px;font-family:"JetBrains Mono",monospace}
+.src{display:flex;align-items:center;gap:8px}
+.src div{flex:1}
+.src b{display:flex;align-items:center;gap:6px;font-size:11px}
+.src em{font-style:normal;font-size:9px;font-weight:800;padding:1px 5px;border-radius:4px;background:rgba(49,209,124,.15);color:var(--green)}
+.src.off em{background:#222230;color:var(--mute)}
+.meter{height:4px;border-radius:2px;background:#232331;margin-top:5px;overflow:hidden}
+.meter i{display:block;height:100%;width:10%;background:var(--green);border-radius:2px;transition:width .12s}
+.src.off .meter i{width:0!important}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.chips button{border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:#13131c}
+.chips small{display:block;color:var(--mute);font-size:9px}
+.chips b{font-size:12px}
+.clipsh{display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px;font-weight:800;font-size:13px}
+.clipsh span{color:var(--mute);font-weight:600;font-size:11px;cursor:pointer}
+.clips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.clip{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#12121a;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.clip .th{position:relative;aspect-ratio:16/9}
+.clip .tg{position:absolute;left:5px;top:5px;font-size:8px;font-weight:800;padding:2px 5px;border-radius:4px;background:var(--red)}
+.clip .tg.c{background:var(--vio)}
+.clip .du{position:absolute;right:5px;bottom:5px;font:600 9px "JetBrains Mono",monospace;background:rgba(0,0,0,.6);padding:1px 4px;border-radius:4px}
+.clip p{margin:0;padding:5px 7px;font-size:9px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clip p span{display:block;color:var(--mute);font-weight:500}
+.allclips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.set{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#12121a}
+.set b{display:block}
+.set span{color:var(--mute);font-size:11px}
+.tog{width:40px;height:22px;border-radius:999px;background:#2a2a38;position:relative;flex:none;transition:background .2s}
+.tog::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.tog.on{background:var(--blue)}
+.tog.on::after{transform:translateX(18px)}
+.toast{position:absolute;left:50%;bottom:14px;transform:translate(-50%,20px);opacity:0;padding:8px 14px;border-radius:10px;background:#1c1c28;border:1px solid rgba(49,209,124,.4);font-weight:700;white-space:nowrap;transition:.25s;pointer-events:none;z-index:5}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.note{color:var(--mute);font-size:13px;margin-top:10px;text-align:right}
+@media(max-width:700px){
+.obody{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:640px}
+.oside{flex-direction:row;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}
+.oside .nv{width:auto;flex:none}.oside .nv.on::before{display:none}.hk{display:none}
+.home{grid-template-columns:minmax(0,1fr)}
+.clips{grid-template-columns:repeat(2,minmax(0,1fr))}.allclips{grid-template-columns:repeat(2,minmax(0,1fr))}
+.otb .v,.otb .wc{display:none}
+}
+</style>
+<header class="band hero" id="top">
+<div class="wrap">
+<div>
+<h1>Не успел записать? Откати назад</h1>
+<p class="lead">Откат тихо пишет последние минуты игры в фоне. Случилось что-то эпичное — жми <kbd>Alt</kbd>+<kbd>F10</kbd>, и момент уже сохранён.</p>
+<div class="cta">
+<a class="btn main dl" href="#download">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+Скачать для Windows
+</a>
+<a class="btn ghost" href="#features">Что умеет</a>
+</div>
+<div class="meta"><span class="ver">Версия 1.0</span> · Windows 10 и 11 · бесплатно</div>
+<div class="try"><i></i>Окно живое — нажми «Сохранить» или Alt+F10</div>
+</div>
+<div>
+<div class="ow" id="ow" aria-label="Интерактивное демо Отката">
+<div class="otb">
+<span class="lg"><i></i>ОТКАТ</span><span class="v">1.0</span>
+<span class="pill"><i></i><span id="pillt">Повтор активен · 5 мин</span></span>
+<span class="wc"><b>–</b><b>□</b><b>✕</b></span>
+</div>
+<div class="obody">
+<div class="oside">
+<button class="nv on" data-go="home"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Главная</button>
+<button class="nv" data-go="clips"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5M16 4v5"/></svg>Клипы<em id="cnt">3</em></button>
+<button class="nv" data-go="set"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Настройки</button>
+<div class="hk">
+<div>Клип<kbd>Alt+F10</kbd></div>
+<div>Запись<kbd>Alt+F9</kbd></div>
+<div>Микрофон<kbd>Alt+M</kbd></div>
+<div>Мини-панель<kbd>Ctrl+X</kbd></div>
+</div>
+</div>
+<div class="omain">
+<div class="ov on" data-v="home">
+<h4>Привет</h4>
+<p class="hi">Повтор пишется в фоне — жми <kbd>Alt+F10</kbd>, когда случится что-то эпичное.</p>
+<div class="home">
+<div>
+<div class="prev">
+<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
+<circle cx="310" cy="70" r="40" fill="#ffd2a6" opacity=".25"/>
+<path d="M0 160 L70 110 L130 140 L200 85 L260 130 L330 95 L400 120 V250 H0Z" fill="#2b2638"/>
+<path d="M0 195 L90 150 L170 185 L250 140 L330 180 L400 150 V250 H0Z" fill="#1d1a26"/>
+<path d="M0 230 Q200 200 400 226 V250 H0Z" fill="#121018"/>
+<g fill="none" stroke="#fff" stroke-width="1.5" opacity=".75"><circle cx="200" cy="130" r="7"/><path d="M200 117v6M200 137v6M187 130h6M207 130h6"/></g>
+<text x="16" y="236" fill="#fff" font-family="Unbounded,sans-serif" font-weight="800" font-size="16">100 | 30</text>
+</svg>
+<span class="live"><i></i>LIVE</span>
+<span class="buf" id="buf">Повтор · 5 мин</span>
+<span class="flash" id="flash"></span>
+</div>
+<div class="clipsh">Последние клипы <span>Все клипы →</span></div>
+<div class="clips" id="recent"></div>
+</div>
+<div class="rc">
+<button class="card save" id="save"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></span><span><b>Сохранить мгновенный повтор</b><span id="savesub">последние 5 мин · Alt+F10</span></span></button>
+<div class="card len"><div class="row">Длина отката <span id="lenv">05:00</span></div><div class="track" id="len"><div class="fill"></div><div class="kn"></div></div><small>до 15 минут</small></div>
+<button class="card recb" id="rec"><span class="dotb"><i></i></span><span><b id="recl">Начать запись</b><span id="rect">Alt+F9</span></span></button>
+<button class="card src" id="mic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><div><b>Микрофон <em>ВКЛ</em></b><div class="meter"><i></i></div></div></button>
+<button class="card src" id="sys"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 5V4L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><div><b>Звук системы <em>ВКЛ</em></b><div class="meter"><i></i></div></div></button>
+<div class="chips">
+<button data-c="fps"><small>FPS</small><b>60</b></button>
+<button data-c="q"><small>Качество</small><b>Высокое</b></button>
+<button data-c="codec"><small>Кодек</small><b>H264</b></button>
+</div>
+</div>
+</div>
+</div>
+<div class="ov" data-v="clips">
+<h4>Клипы</h4>
+<p class="hi">Всё, что ты сохранил. Клипы лежат в папке на диске.</p>
+<div class="allclips" id="all"></div>
+</div>
+<div class="ov" data-v="set">
+<h4>Настройки</h4>
+<p class="hi">Пример настроек — в приложении их больше.</p>
+<div class="set"><div><b>Запускать вместе с Windows</b><span>Повтор пишется сразу после включения ПК</span></div><button class="tog on" aria-label="Автозапуск"></button></div>
+<div class="set"><div><b>Звук при сохранении</b><span>Короткий сигнал, когда клип сохранён</span></div><button class="tog on" aria-label="Звук при сохранении"></button></div>
+<div class="set"><div><b>Записывать курсор</b><span>Показывать мышь на записи</span></div><button class="tog" aria-label="Курсор"></button></div>
+<div class="set"><div><b>Отдельная дорожка микрофона</b><span>Удобно для монтажа</span></div><button class="tog" aria-label="Дорожка микрофона"></button></div>
+</div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<div class="note">Демо: клипы для примера, видео не пишется</div>
+</div>
+</div>
+</header>
+<style>
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.f{padding:26px}
+.f .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px}
+.f h3{font-size:18px;margin-bottom:10px}
+.f p{margin:0;color:var(--mute)}
+.f.big{grid-column:span 2;background:linear-gradient(135deg,rgba(109,139,255,.16),rgba(139,92,255,.06) 60%),var(--p2)}
+.f.big .stat{display:flex;gap:28px;margin-top:22px;flex-wrap:wrap}
+.f.big .stat b{display:block;font:800 30px/1 Unbounded,sans-serif}
+.f.big .stat span{color:var(--mute);font-size:14px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.f.big{grid-column:auto}}
+</style>
+<section class="band" id="features">
+<div class="wrap">
+<h2>Как NVIDIA ShadowPlay, только проще</h2>
+<p class="sub">Ничего не нужно включать заранее. Откат держит в памяти последние минуты, а на диск сохраняет только то, что ты сам отметил.</p>
+<div class="grid" id="feats"></div>
+</div>
+</section>
+<style>
+#mini{background:linear-gradient(180deg,var(--bg),#0d0c18)}
+#mini .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.game{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,#1c2436,#2c2638 55%,#3c2b28)}
+.game>svg{position:absolute;inset:0;width:100%;height:100%}
+.mp{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);display:flex;gap:8px;padding:8px;border-radius:16px;background:rgba(15,15,24,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.mp button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:#161622;color:var(--ink);font:700 12px Manrope,sans-serif;cursor:pointer;min-width:78px;transition:transform .15s}
+.mp button:hover{transform:translateY(-2px)}
+.mp button i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center}
+.mp kbd{font-size:9px;padding:2px 4px}
+.mp .act{border-color:rgba(255,59,92,.5);background:rgba(255,59,92,.12)}
+.mp .mute{opacity:.55}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}
+.keys div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--p2);font-weight:600}
+.keys kbd{font-size:13px}
+@media(max-width:900px){#mini .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.keys{grid-template-columns:minmax(0,1fr)}.mp button{min-width:0;padding:8px}}
+</style>
+<section class="band" id="mini">
+<div class="wrap">
+<div class="game" aria-label="Мини-панель Отката поверх игры">
+<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
+<circle cx="90" cy="70" r="36" fill="#a6c8ff" opacity=".18"/>
+<path d="M0 150 L80 100 L150 135 L220 80 L290 125 L360 90 L400 110 V250 H0Z" fill="#262435"/>
+<path d="M0 190 L100 150 L180 180 L260 140 L340 175 L400 150 V250 H0Z" fill="#1a1824"/>
+<path d="M0 230 Q200 205 400 228 V250 H0Z" fill="#111016"/>
+</svg>
+<div class="mp" id="mp">
+<button data-m="save"><i style="background:var(--grad)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></i>Откатить<kbd>Alt+F10</kbd></button>
+<button data-m="rec"><i style="background:rgba(255,59,92,.2)"><svg width="12" height="12" viewBox="0 0 24 24" fill="#ff3b5c"><circle cx="12" cy="12" r="9"/></svg></i>Запись<kbd>Alt+F9</kbd></button>
+<button data-m="mic"><i style="background:rgba(49,209,124,.15)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#31d17c" stroke-width="2.2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i>Микрофон<kbd>Alt+M</kbd></button>
+</div>
+</div>
+<div>
+<h2>Мини-панель прямо в игре</h2>
+<p class="sub">Нажми <kbd>Ctrl</kbd>+<kbd>X</kbd> — снизу появится лёгкая панель: откатить, начать запись или выключить микрофон. Игру сворачивать не нужно.</p>
+<div class="keys">
+<div>Сохранить повтор<kbd>Alt+F10</kbd></div>
+<div>Запись<kbd>Alt+F9</kbd></div>
+<div>Микрофон<kbd>Alt+M</kbd></div>
+<div>Мини-панель<kbd>Ctrl+X</kbd></div>
+</div>
+</div>
+</div>
+</section>
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px;counter-reset:s}
+.st{padding:24px}
+.st::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--grad);color:#fff;font:800 16px/1 Unbounded,sans-serif;margin-bottom:16px}
+.st h3{font-size:17px;margin-bottom:8px}
+.st p{margin:0;color:var(--mute)}
+.dlbox{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:clamp(24px,4vw,44px);background:linear-gradient(135deg,rgba(109,139,255,.2),rgba(139,92,255,.08)),var(--p2);border-color:rgba(109,139,255,.3)}
+.dlbox h3{font-size:clamp(24px,3vw,34px)}
+.dlbox p{margin:8px 0 0;color:var(--mute)}
+.dlbox .btn{min-height:58px;padding:0 30px;font-size:17px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.dlbox{grid-template-columns:minmax(0,1fr)}}
+.qa{margin-top:32px;display:grid;gap:10px;max-width:820px}
+details{padding:0 20px;border-radius:16px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:62px;font-weight:700;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--blue);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 18px;color:var(--mute)}
+footer{padding:32px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<section class="band" id="download">
+<div class="wrap">
+<h2>Установка за минуту</h2>
+<div class="steps">
+<div class="st panel"><h3>Скачай и установи</h3><p>Один установщик, без лишних программ в комплекте.</p></div>
+<div class="st panel"><h3>Выбери длину отката</h3><p>От 1 до 15 минут — сколько держать в памяти.</p></div>
+<div class="st panel"><h3>Играй и жми Alt+F10</h3><p>Клип сразу появится в разделе «Клипы».</p></div>
+</div>
+<div class="dlbox panel">
+<div><h3>Откат для Windows</h3><p><span class="ver">Версия 1.0</span> · Windows 10 и 11 (64-бит)</p></div>
+<a class="btn main dl" href="#download">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+Скачать
+</a>
+</div>
+</div>
+</section>
+<section class="band" id="faq">
+<div class="wrap">
+<h2>Вопросы</h2>
+<div class="qa" id="qa"></div>
+</div>
+</section>
+<footer>
+<a class="logo" href="#top"><i></i>ОТКАТ</a>
+<span>Откат — бесплатная программа для записи игр на Windows.</span>
+</footer>
+<script>
+{
+// === НАСТРОЙКИ: ссылка на установщик и версия ===
+const DOWNLOAD_URL = "";
+const VERSION = "1.0";
+const $ = s => document.querySelector(s);
+if (DOWNLOAD_URL) document.querySelectorAll('a.dl').forEach(a => a.href = DOWNLOAD_URL);
+document.querySelectorAll('.ver').forEach(s => s.textContent = 'Версия ' + VERSION);
+const ow = $('#ow');
+const go = v => {
+document.querySelectorAll('.ov').forEach(e => e.classList.toggle('on', e.dataset.v === v));
+document.querySelectorAll('.oside .nv').forEach(e => e.classList.toggle('on', e.dataset.go === v));
+};
+document.querySelector('.oside').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+document.querySelector('.clipsh span').addEventListener('click', () => go('clips'));
+const now = new Date();
+const two = n => String(n).padStart(2, '0');
+const stamp = d => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}_${two(d.getHours())}-${two(d.getMinutes())}`;
+const clips = [
+{ t: 'clip', dur: '01:00', mb: '60.6 МБ', hue: 230, when: 'Вчера, 17:32' },
+{ t: 'rec', dur: '00:13', mb: '31.7 МБ', hue: 330, when: 'Вчера, 17:16' },
+{ t: 'rec', dur: '00:04', mb: '6.3 МБ', hue: 20, when: 'Вчера, 17:17' }
+].map(c => ({ ...c, name: (c.t === 'clip' ? 'Otkat_Clip_' : 'Otkat_Rec_') + stamp(new Date(now - 864e5)) }));
+const thumb = h => `background:linear-gradient(160deg,hsl(${h} 45% 30%),hsl(${(h + 40) % 360} 40% 12%))`;
+const clipHTML = c => `<div class="clip"><div class="th" style="${thumb(c.hue)}"><span class="tg${c.t === 'clip' ? ' c' : ''}">${c.t === 'clip' ? 'КЛИП' : 'ЗАПИСЬ'}</span><span class="du">${c.dur}</span></div><p>${c.name}<span>${c.when} · ${c.mb}</span></p></div>`;
+const drawClips = () => {
+$('#recent').innerHTML = clips.slice(0, 4).map(clipHTML).join('');
+$('#all').innerHTML = clips.map(clipHTML).join('');
+$('#cnt').textContent = clips.length;
+};
+drawClips();
+const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 1800); };
+let mins = 5, recOn = false, recS = 0, recTimer;
+const fmtLen = m => two(m) + ':00';
+const lenEl = $('#len');
+const drawLen = () => {
+const p = (mins - 1) / 14 * 100;
+lenEl.querySelector('.fill').style.width = p + '%';
+lenEl.querySelector('.kn').style.left = p + '%';
+$('#lenv').textContent = fmtLen(mins);
+$('#savesub').textContent = `последние ${mins} мин · Alt+F10`;
+$('#buf').textContent = `Повтор · ${mins} мин`;
+if (!recOn) $('#pillt').textContent = `Повтор активен · ${mins} мин`;
+};
+const atLen = e => { const r = lenEl.getBoundingClientRect(); mins = Math.round(1 + Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * 14); drawLen(); };
+lenEl.addEventListener('pointerdown', e => { lenEl.setPointerCapture(e.pointerId); atLen(e); });
+lenEl.addEventListener('pointermove', e => { if (lenEl.hasPointerCapture(e.pointerId)) atLen(e); });
+const saveReplay = () => {
+const f = $('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+const d = new Date();
+clips.unshift({ t: 'clip', dur: fmtLen(mins), mb: (mins * 60 * 1.01).toFixed(1) + ' МБ', hue: Math.floor(Math.random() * 360), when: `Сегодня, ${two(d.getHours())}:${two(d.getMinutes())}`, name: 'Otkat_Clip_' + stamp(d) });
+drawClips();
+toast(`Сохранено: последние ${mins} мин`);
+};
+$('#save').onclick = saveReplay;
+const toggleRec = () => {
+recOn = !recOn; ow.classList.toggle('rec', recOn);
+if (recOn) {
+recS = 0; $('#recl').textContent = 'Остановить запись'; $('#pillt').textContent = 'Идёт запись · 00:00';
+recTimer = setInterval(() => { recS++; const t = two(Math.floor(recS / 60)) + ':' + two(recS % 60); $('#rect').textContent = 'REC ' + t; $('#pillt').textContent = 'Идёт запись · ' + t; }, 1000);
+} else {
+clearInterval(recTimer);
+const d = new Date();
+clips.unshift({ t: 'rec', dur: two(Math.floor(recS / 60)) + ':' + two(recS % 60), mb: Math.max(1, recS * 1.6).toFixed(1) + ' МБ', hue: Math.floor(Math.random() * 360), when: `Сегодня, ${two(d.getHours())}:${two(d.getMinutes())}`, name: 'Otkat_Rec_' + stamp(d) });
+drawClips(); toast('Запись сохранена');
+$('#recl').textContent = 'Начать запись'; $('#rect').textContent = 'Alt+F9'; drawLen();
+}
+document.querySelector('#mp [data-m=rec]').classList.toggle('act', recOn);
+};
+$('#rec').onclick = toggleRec;
+const toggleSrc = el => { el.classList.toggle('off'); el.querySelector('em').textContent = el.classList.contains('off') ? 'ВЫКЛ' : 'ВКЛ'; };
+$('#mic').onclick = () => { toggleSrc($('#mic')); document.querySelector('#mp [data-m=mic]').classList.toggle('mute', $('#mic').classList.contains('off')); };
+$('#sys').onclick = () => toggleSrc($('#sys'));
+const meters = [...document.querySelectorAll('.meter i')];
+setInterval(() => meters.forEach((m, i) => m.style.width = (8 + Math.random() * (i ? 45 : 30)) + '%'), 150);
+const OPT = { fps: ['60', '120', '30'], q: ['Высокое', 'Ультра', 'Среднее'], codec: ['H264', 'H265', 'AV1'] };
+document.querySelector('.chips').addEventListener('click', e => {
+const b = e.target.closest('[data-c]'); if (!b) return;
+const list = OPT[b.dataset.c], cur = b.querySelector('b');
+cur.textContent = list[(list.indexOf(cur.textContent) + 1) % list.length];
+});
+document.querySelector('[data-v=set]').addEventListener('click', e => { const t = e.target.closest('.tog'); if (t) t.classList.toggle('on'); });
+$('#mp').addEventListener('click', e => {
+const b = e.target.closest('[data-m]'); if (!b) return;
+if (b.dataset.m === 'save') { saveReplay(); b.animate([{ transform: 'scale(.92)' }, { transform: 'none' }], 250); }
+if (b.dataset.m === 'rec') toggleRec();
+if (b.dataset.m === 'mic') $('#mic').click();
+});
+addEventListener('keydown', e => {
+if (e.altKey && e.key === 'F10') { e.preventDefault(); saveReplay(); }
+if (e.altKey && e.key === 'F9') { e.preventDefault(); toggleRec(); }
+});
+drawLen();
+const ic = (bg, d) => `<span class="ic" style="background:${bg}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`;
+const feats = [
+['big', 'linear-gradient(135deg,#6d8bff,#8b5cff)', '<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>', 'Мгновенный повтор', 'Последние минуты игры всегда в памяти. Одно нажатие — и они на диске. Длину отката выбираешь сам, до 15 минут.'],
+['', 'rgba(255,59,92,.25)', '<circle cx="12" cy="12" r="6" fill="#ff3b5c" stroke="none"/>', 'Обычная запись', 'Длинные катки и стримы целиком — по Alt+F9.'],
+['', 'rgba(49,209,124,.2)', '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', 'Микрофон и звук игры', 'Пишет голос и звук системы. Микрофон выключается одной клавишей Alt+M.'],
+['', 'rgba(109,139,255,.22)', '<rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 17h2M11 17h2M15 17h2"/>', 'Мини-панель в игре', 'Ctrl+X открывает панель поверх игры: откатить, запись, микрофон.'],
+['', 'rgba(139,92,255,.22)', '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5M16 4v5"/>', 'Библиотека клипов', 'Все клипы и записи в одном месте, с превью и длительностью.'],
+['', 'rgba(255,255,255,.08)', '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>', 'Не тормозит игру', 'Кодирует на видеокарте: H264, H265 или AV1, до 120 FPS.']
+];
+$('#feats').innerHTML = feats.map(f => `<div class="f panel ${f[0]}">${ic(f[1], f[2])}<h3>${f[3]}</h3><p>${f[4]}</p>${f[0] ? '<div class="stat"><div><b>15 мин</b><span>максимальный откат</span></div><div><b>1 клик</b><span>чтобы сохранить</span></div><div><b>60 FPS</b><span>по умолчанию</span></div></div>' : ''}</div>`).join('');
+const faq = [
+['Откат бесплатный?', 'Да, полностью бесплатный, без водяных знаков и ограничений по длине.'],
+['Сильно ли он грузит компьютер?', 'Почти незаметно: видео кодирует видеокарта, а повтор хранится в памяти, пока ты его не сохранишь.'],
+['Где лежат клипы?', 'В папке «Клипы» — открыть её можно кнопкой «Папка с клипами» внизу меню. Путь меняется в настройках.'],
+['Можно поменять горячие клавиши?', 'Да, любые клавиши назначаются в настройках.'],
+['Windows ругается на установщик. Что делать?', 'Это обычное предупреждение SmartScreen для новых программ. Нажми «Подробнее» → «Выполнить в любом случае».']
+];
+$('#qa').innerHTML = faq.map(q => `<details class="panel"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+}
+</script>
+<script src="nav.js"></script>
+</body>
+</html>

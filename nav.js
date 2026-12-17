@@ -33,6 +33,9 @@ css.textContent = `
 .am-app strong{display:flex;align-items:center;gap:8px;font:700 15px/1.2 Unbounded,Manrope,sans-serif}
 .am-app strong em{font:600 11px/1 Manrope,sans-serif;font-style:normal;padding:3px 7px;border-radius:6px;background:#f2f2f4;color:#141417}
 .am-app div>span{display:block;color:#8d8d95;font-size:13px;line-height:1.4;margin-top:5px}
+.am-soc{display:flex;gap:8px;margin-top:6px}
+.am-soc a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:12px;text-decoration:none;color:#f2f2f4;font:600 14px Manrope,sans-serif;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04)}
+.am-soc a:hover{background:rgba(255,255,255,.09)}
 .am-foot{margin-top:auto;color:#6f6f78;font-size:13px;padding:8px 4px 0}
 @media (prefers-reduced-motion:reduce){.am-veil,.am-panel,.am-app{transition:none}}`;
 document.head.appendChild(css);
@@ -46,7 +49,7 @@ ${APPS.map(a => `
 ${a.img ? `<span class="am-ic" style="background:none;box-shadow:none"><img src="${a.img}" alt="" width="56" height="56" style="display:block"></span>` : `<span class="am-ic" style="background:${a.bg}"><svg width="22" height="22" viewBox="0 0 16 16" fill="${a.fg}">${a.icon}</svg></span>`}
 <div><strong>${a.name}${a.id === here ? '<em>Ты здесь</em>' : ''}</strong><span>${a.desc}</span></div>
 </a>`).join('')}
-<div class="am-foot">Все приложения бесплатные, для Windows 10 и 11</div>
+<div class="am-foot">Все приложения Ly бесплатные<div class="am-soc"><a href="https://t.me/Lycompanyy" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5L18 6.2c.4-.4-.1-.6-.6-.2L6.2 13.1 1.4 11.6c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg>Telegram</a><a href="https://www.tiktok.com/@lycompanyy" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.7 1.5V6.7a4.7 4.7 0 0 1-4.7-4.7z"/></svg>TikTok</a></div></div>
 </aside>`;
 document.body.appendChild(root);
 const btn = document.createElement('button');

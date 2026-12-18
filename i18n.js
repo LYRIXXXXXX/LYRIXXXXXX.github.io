@@ -116,7 +116,6 @@ const D = {
 'Наши соцсети': ['Наші соцмережі', 'Follow us'],
 'Новости, обновления и бета-версии — первыми там.': ['Новини, оновлення та бета-версії — першими там.', 'News, updates and beta builds land there first.'],
 'Все приложения Ly бесплатные': ['Усі застосунки Ly безкоштовні', 'All Ly apps are free'],
-'Готовим обновление Lyrqon. Скачивание временно приостановлено — загляни чуть позже.': ['Готуємо оновлення Lyrqon. Завантаження тимчасово призупинено — зазирни трохи згодом.', 'We’re preparing a Lyrqon update. Downloads are paused for now — check back soon.'],
 'Скачать для Mac': ['Завантажити для Mac', 'Download for Mac'],
 'Lyrqon для Mac': ['Lyrqon для Mac', 'Lyrqon for Mac'],
 '· macOS, Apple Silicon и Intel': ['· macOS, Apple Silicon та Intel', '· macOS, Apple Silicon and Intel'],

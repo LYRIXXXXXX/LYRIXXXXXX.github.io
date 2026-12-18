@@ -11,8 +11,10 @@
 *{box-sizing:border-box;margin:0}
 body{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(1200px 700px at 50% -10%,#2a2533,#0b0a0e 60%);color:#f2f0f5;font:500 16px/1.5 Manrope,system-ui,sans-serif}
 .c{width:min(440px,100%);padding:34px 30px;border-radius:28px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 40px 120px -30px #000;text-align:center;backdrop-filter:blur(18px)}
-.logo{width:92px;height:92px;margin:0 auto 18px;animation:spin 6s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
+.lw{position:relative;width:112px;height:112px;margin:0 auto 18px}.logo{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 24px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(255,255,255,.08))}
+.spin{transform-origin:231.3px 283.5px;animation:spin 3.2s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.sp{position:absolute;width:12px;height:12px;opacity:0;animation:tw 3.2s ease-in-out infinite}.sp::before,.sp::after{content:"";position:absolute;left:50%;top:50%;background:#fff;border-radius:2px;transform:translate(-50%,-50%);box-shadow:0 0 6px #fff}.sp::before{width:12px;height:1.6px}.sp::after{width:1.6px;height:12px}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}45%{opacity:.95;transform:scale(1) rotate(45deg)}70%{opacity:0;transform:scale(.5) rotate(90deg)}}
 h1{font:700 26px/1.2 Unbounded,Manrope,sans-serif;letter-spacing:-.5px;margin-bottom:10px}
 p{color:#b9b4c2;font-size:15px}
 .b{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;margin-top:24px;border-radius:16px;font-weight:800;font-size:16px;color:#0b0a0e;background:linear-gradient(120deg,#fff,#cfcad8);text-decoration:none;box-shadow:0 14px 40px -12px rgba(255,255,255,.35)}
@@ -22,7 +24,29 @@ small{display:block;margin-top:18px;color:#7f7a89;font-size:12.5px}
 </head>
 <body>
 <div class="c">
-  <img class="logo" src="lyrqon-icon.svg" alt="Lyrqon">
+  <div class="lw" aria-label="Lyrqon">
+    <svg class="logo" viewBox="0 0 512 512">
+      <defs>
+        <radialGradient id="v"><stop offset="0" stop-color="#26262b"/><stop offset=".96" stop-color="#0c0c0f"/><stop offset="1" stop-color="#3a3a42"/></radialGradient>
+        <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fafafc"/><stop offset="1" stop-color="#8e8e98"/></linearGradient>
+      </defs>
+      <g class="spin">
+        <circle cx="231.3" cy="283.5" r="225" fill="url(#v)" stroke="#d4d4dc" stroke-width="5"/>
+        <g id="gr" fill="none" stroke="#fff" stroke-opacity=".045"></g>
+        <path d="M231.3 283.5L150 72L235 58ZM231.3 283.5L312 495L228 509Z" fill="url(#sh)"/>
+        <circle cx="231.3" cy="283.5" r="74" fill="url(#m)"/>
+        <circle cx="231.3" cy="283.5" r="56" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="2"/>
+        <circle cx="231.3" cy="283.5" r="6" fill="#111"/>
+      </g>
+      <circle cx="453" cy="82" r="42" fill="none" stroke="#c6c6ce" stroke-width="9"/>
+      <circle cx="453" cy="82" r="24" fill="url(#m)"/>
+      <rect x="439" y="8" width="30" height="32" rx="6" fill="#ececf0"/>
+      <path d="M456 82V266L335 372" fill="none" stroke="url(#m)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="293" y="363" width="64" height="42" rx="8" transform="rotate(-40 325 384)" fill="#ebebef"/>
+    </svg>
+    <i class="sp" style="left:8%;top:20%;animation-delay:0s"></i><i class="sp" style="left:86%;top:62%;animation-delay:.7s"></i><i class="sp" style="left:18%;top:88%;animation-delay:1.3s"></i><i class="sp" style="left:70%;top:4%;animation-delay:2s"></i><i class="sp" style="left:-4%;top:58%;animation-delay:2.6s"></i>
+  </div>
   <h1 id="t">Слухати разом</h1>
   <p id="d">Відкриваємо Lyrqon — він повторюватиме музику твого друга: той самий трек, паузи й перемотку.</p>
   <a class="b" id="open" href="lyrqon://listen/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg><span id="ob">Відкрити Lyrqon</span></a>
@@ -41,6 +65,7 @@ small{display:block;margin-top:18px;color:#7f7a89;font-size:12.5px}
     document.getElementById('dl').textContent = 'Ещё нет Lyrqon? Скачать';
     document.getElementById('n').textContent = 'Нужна последняя версия Lyrqon для Windows или Mac и вход в аккаунт.';
   }
+  var g = document.getElementById('gr'); for (var r = 92; r < 216; r += 7) { var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', '231.3'); c.setAttribute('cy', '283.5'); c.setAttribute('r', r); g.appendChild(c); }
   var link = 'lyrqon://listen/' + code;
   document.getElementById('open').href = link;
   if (code) setTimeout(function () { location.href = link; }, 400);

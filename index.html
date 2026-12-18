@@ -55,6 +55,14 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px;border-radius:12px}
 </div>
 </nav>
 <style>
+.upd{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 18px;background:linear-gradient(90deg,#1d1d22,#26262d,#1d1d22);border-bottom:1px solid var(--line);color:var(--ink);font-weight:700;font-size:15px;text-align:center}
+.upd .spin{width:16px;height:16px;flex:none;border-radius:50%;border:2px solid #ffffff33;border-top-color:#fff;animation:updspin .9s linear infinite}
+#download .upd{margin:0 0 28px;border:1px solid var(--line);border-radius:16px;justify-content:flex-start;text-align:left}
+@keyframes updspin{to{transform:rotate(360deg)}}
+.btn.paused{opacity:.45;pointer-events:none}
+</style>
+<div class="upd-wrap"><div class="upd"><span class="spin"></span><span>Готовим обновление Lyrqon. Скачивание временно приостановлено — загляни чуть позже.</span></div></div>
+<style>
 .hero{background:radial-gradient(90% 70% at 75% 0%,#26262c 0%,var(--bg) 60%)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(34px,4.6vw,56px)}
@@ -344,6 +352,7 @@ ul.pts li::before{content:"";width:8px;height:8px;border-radius:50%;background:#
 </style>
 <section class="band" id="download">
 <div class="wrap">
+<div class="upd-slot"></div>
 <h2>Установка за минуту</h2>
 <div class="steps">
 <div class="st panel"><h3>Скачай установщик</h3><p>Один файл, без лишних программ в комплекте.</p></div>
@@ -445,7 +454,12 @@ const MAC_ARM_URL = "https://github.com/LYRIXXXXXX/LYRIXXXXXX.github.io/releases
 const MAC_INTEL_URL = "https://github.com/LYRIXXXXXX/LYRIXXXXXX.github.io/releases/download/mac-v1.0.0/Lyrqon-Mac-Intel.zip";   // Mac на Intel
 const VERSION = "1.0.0";
 const $ = s => document.querySelector(s);
+const PAUSED = true;   // true — идёт обновление, кнопки скачивания Lyrqon выключены; false — всё работает
 if (DOWNLOAD_URL) document.querySelectorAll('a.dl').forEach(a => a.href = DOWNLOAD_URL);
+if (PAUSED) {
+  $('.upd-slot').innerHTML = $('.upd-wrap').innerHTML;
+  document.querySelectorAll('a.dl, a.dl-mac').forEach(a => { a.classList.add('paused'); a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); const t = [...a.childNodes].reverse().find(n => n.nodeType === 3 && n.textContent.trim()); if (t) t.textContent = '\nСкоро\n'; });
+} else document.querySelectorAll('.upd-wrap, .upd-slot').forEach(e => e.remove());
 const mp = $('.mpick');
 [['arm', MAC_ARM_URL], ['intel', MAC_INTEL_URL]].forEach(([k, u]) => { const o = mp.querySelector(`[data-mac="${k}"]`); if (u) { o.href = u; o.querySelector('em').remove(); } else o.classList.add('off'); });
 const mpClose = () => mp.classList.remove('on');

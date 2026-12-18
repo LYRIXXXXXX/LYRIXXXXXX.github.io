@@ -364,7 +364,7 @@ ul.pts li::before{content:"";width:8px;height:8px;border-radius:50%;background:#
 Скачать
 </a>
 </div>
-<div class="alt">На iPhone? Открой <a href="https://xarlikvin11-hash.github.io">веб-версию Lyrqon</a> в Safari.</div>
+<div class="alt">Lyrqon для iPhone — скоро.</div>
 </div>
 </section>
 <style>
@@ -446,8 +446,6 @@ const MAC_INTEL_URL = "https://github.com/LYRIXXXXXX/LYRIXXXXXX.github.io/releas
 const VERSION = "1.0.0";
 const $ = s => document.querySelector(s);
 if (DOWNLOAD_URL) document.querySelectorAll('a.dl').forEach(a => a.href = DOWNLOAD_URL);
-const MAC_SOON = true;   // true — кнопки для Mac показывают «Скоро»; false — версия для Mac доступна
-if (MAC_SOON) document.querySelectorAll('a.dl-mac').forEach(a => { a.classList.remove('dl-mac'); a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.style.cssText = 'opacity:.45;pointer-events:none'; const t = [...a.childNodes].reverse().find(n => n.nodeType === 3 && n.textContent.trim()); if (t) t.textContent = '\nСкоро\n'; });
 const mp = $('.mpick');
 [['arm', MAC_ARM_URL], ['intel', MAC_INTEL_URL]].forEach(([k, u]) => { const o = mp.querySelector(`[data-mac="${k}"]`); if (u) { o.href = u; o.querySelector('em').remove(); } else o.classList.add('off'); });
 const mpClose = () => mp.classList.remove('on');
@@ -656,7 +654,7 @@ const faq = [
 ['Нужен ли аккаунт в каждом сервисе?','Нет. Подключай только те сервисы, которыми пользуешься. Можно начать хоть с одного.'],
 ['Как открыть плеер в игре?','Нажми Alt+B во время игры. Клавишу можно поменять в настройках Lyrqon.'],
 ['Есть ли версия для Mac?','Да, Lyrqon работает на macOS — на Mac с Apple Silicon и с Intel. Нажми «Скачать для Mac» и выбери свою версию: Apple Silicon (M1 и новее) или Intel.'],
-['Есть ли версия для iPhone?','Да, есть веб-версия: открой её в Safari по ссылке в разделе скачивания.'],
+['Есть ли версия для iPhone?','Пока нет, версия для iPhone скоро появится. Сейчас Lyrqon доступен для Windows и Mac.'],
 ['Windows ругается на установщик. Что делать?','Это обычное предупреждение SmartScreen для новых программ. Нажми «Подробнее» → «Выполнить в любом случае».'],
 ['Mac не даёт открыть Lyrqon. Что делать?','Так macOS реагирует на новые программы. Нажми на Lyrqon правой кнопкой → «Открыть» → «Открыть». Или зайди в Системные настройки → Конфиденциальность и безопасность и нажми «Всё равно открыть».']
 ];

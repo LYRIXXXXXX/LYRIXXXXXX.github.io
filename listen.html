@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Слухати разом — Lyrqon</title>
+<link rel="icon" href="lyrqon-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(1200px 700px at 50% -10%,#2a2533,#0b0a0e 60%);color:#f2f0f5;font:500 16px/1.5 Manrope,system-ui,sans-serif}
+.c{width:min(440px,100%);padding:34px 30px;border-radius:28px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 40px 120px -30px #000;text-align:center;backdrop-filter:blur(18px)}
+.logo{width:92px;height:92px;margin:0 auto 18px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font:700 26px/1.2 Unbounded,Manrope,sans-serif;letter-spacing:-.5px;margin-bottom:10px}
+p{color:#b9b4c2;font-size:15px}
+.b{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;margin-top:24px;border-radius:16px;font-weight:800;font-size:16px;color:#0b0a0e;background:linear-gradient(120deg,#fff,#cfcad8);text-decoration:none;box-shadow:0 14px 40px -12px rgba(255,255,255,.35)}
+.g{display:block;margin-top:12px;height:48px;line-height:48px;border-radius:16px;font-weight:700;color:#f2f0f5;text-decoration:none;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+small{display:block;margin-top:18px;color:#7f7a89;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="c">
+  <img class="logo" src="lyrqon-icon.svg" alt="Lyrqon">
+  <h1 id="t">Слухати разом</h1>
+  <p id="d">Відкриваємо Lyrqon — він повторюватиме музику твого друга: той самий трек, паузи й перемотку.</p>
+  <a class="b" id="open" href="lyrqon://listen/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg><span id="ob">Відкрити Lyrqon</span></a>
+  <a class="g" id="dl" href="https://lyrqon.site/#download">Ще немає Lyrqon? Завантажити</a>
+  <small id="n">Потрібна остання версія Lyrqon для Windows або Mac і вхід в акаунт.</small>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), code = (q.get('c') || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 24);
+  var ru = /^ru/i.test(navigator.language || '');
+  if (ru) {
+    document.documentElement.lang = 'ru'; document.title = 'Слушать вместе — Lyrqon';
+    document.getElementById('t').textContent = 'Слушать вместе';
+    document.getElementById('d').textContent = 'Открываем Lyrqon — он будет повторять музыку твоего друга: тот же трек, паузы и перемотку.';
+    document.getElementById('ob').textContent = 'Открыть Lyrqon';
+    document.getElementById('dl').textContent = 'Ещё нет Lyrqon? Скачать';
+    document.getElementById('n').textContent = 'Нужна последняя версия Lyrqon для Windows или Mac и вход в аккаунт.';
+  }
+  var link = 'lyrqon://listen/' + code;
+  document.getElementById('open').href = link;
+  if (code) setTimeout(function () { location.href = link; }, 400);
+})();
+</script>
+</body>
+</html>

@@ -29,6 +29,8 @@ h1,h2,h3,.uf{font-family:Unbounded,Manrope,sans-serif;line-height:1.08;margin:0;
 .tile{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style>.masc{display:block;flex:none;width:62px;height:38px;margin:-4px -10px -4px -16px}.masc.sm{width:40px;height:24px;margin:-3px -6px -3px -10px}.masc.off,.masc:not(.off)+img{display:none!important}</style>
+<script src="lyrqon-mascot.js"></script>
 </head>
 <body>
 <style>
@@ -44,7 +46,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px;border-radius:12px}
 </style>
 <nav>
 <div class="in">
-<a class="logo" href="#top"><img src="lyrqon-mark.svg" alt="" width="38" height="38" style="display:block;margin:-4px -2px">LYRQON</a>
+<a class="logo" href="#top"><canvas class="masc" aria-hidden="true"></canvas><img src="lyrqon-mark.svg" alt="" width="38" height="38" style="display:block;margin:-4px -2px">LYRQON</a>
 <ul>
 <li><a href="#features">Возможности</a></li>
 <li><a href="#overlay">Оверлей</a></li>
@@ -200,7 +202,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px;border-radius:12px}
 <div>
 <div class="win" id="win" aria-label="Интерактивное демо Lyrqon">
 <div class="tb">
-<img src="lyrqon-mark.svg" alt="" width="24" height="24" style="display:block;margin:-3px -2px">LYRQON
+<canvas class="masc sm" aria-hidden="true"></canvas><img src="lyrqon-mark.svg" alt="" width="24" height="24" style="display:block;margin:-3px -2px">LYRQON
 <div class="me"><span class="av">Я</span><span>Flooper</span></div>
 <div class="wc"><b>–</b><b>□</b><b>✕</b></div>
 </div>
@@ -549,6 +551,14 @@ else qi = (qi + dir + queue.length) % queue.length;
 pos = 0; render();
 };
 $('#pp').onclick = $('#bigpp').onclick = () => { playing = !playing; render(); };
+/* живой логотип: танцует, пока в демо играет музыка, на паузе спит */
+try {
+  const W = $('#win'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const ms = [...document.querySelectorAll('canvas.masc')].map(c => { const m = new LyrqonMascot(c, { crop: [292, 734], travel: .38, tail: 235, sway: .4, halo: 1.22, low: 535, jump: 24, zs: 1.6, shadow: false, glow: true, active: () => !document.hidden }); m.setBpm(116); return m; });
+  const msync = () => ms.forEach(m => { m.opt.still = calm.matches; W.classList.contains('playing') ? m.play() : m.pause(); });
+  new MutationObserver(msync).observe(W, { attributes: true, attributeFilter: ['class'] }); msync();
+} catch (e) { document.querySelectorAll('canvas.masc').forEach(c => c.classList.add('off')); }
+
 $('#nxt').onclick = () => step(1);
 $('#prv').onclick = () => pos > 3 ? (pos = 0, tick()) : step(-1);
 $('#shf').onclick = e => { shuffle = !shuffle; e.currentTarget.classList.toggle('act', shuffle); };
